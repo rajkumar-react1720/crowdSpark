@@ -1,0 +1,41 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.card {
+  @include card-base;
+  border-color: $color-primary-border;
+  padding: 1.5rem;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $color-text;
+  margin-bottom: 4px;
+}
+
+.sub {
+  font-size: 0.82rem;
+  color: $color-text-muted;
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.label {
+  @include label-base;
+}
+
+.input {
+  @include input-base;
+}
+
+.btn {
+  @include btn-primary;
+  width: 100%;
+  justify-content: center;
+  padding: 11px;
+}

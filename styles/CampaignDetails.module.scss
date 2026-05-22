@@ -1,0 +1,52 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.back {
+  @include back-link;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.03em;
+}
+
+.address {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  margin-top: 6px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.requestsBtn {
+  @include btn-outline;
+  align-self: flex-start;
+}

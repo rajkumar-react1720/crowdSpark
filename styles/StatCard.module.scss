@@ -1,0 +1,47 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.card {
+  @include card-base;
+  padding: 1.25rem;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.2);
+  }
+}
+
+.top {
+  @include flex-between;
+  margin-bottom: 0.75rem;
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  background: $color-primary-dim;
+  @include flex-center;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    color: $color-primary;
+  }
+}
+
+.value {
+  font-family: $font-heading;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.02em;
+}

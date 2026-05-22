@@ -1,0 +1,65 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.back {
+  @include back-link;
+}
+
+.heading {
+  font-family: $font-heading;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.sub {
+  color: $color-text-muted;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  @include card-base;
+  padding: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  @include label-base;
+}
+
+.input {
+  @include input-base;
+}
+
+.textarea {
+  @include input-base;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.btn {
+  @include btn-primary;
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}

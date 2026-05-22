@@ -1,0 +1,137 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.card {
+  @include card-base;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.35s ease, transform 0.25s ease, box-shadow 0.35s ease;
+  display: block;
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba($color-primary, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &:hover {
+    border-color: $color-primary-border;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), $shadow-glow;
+
+    &::before { opacity: 1; }
+
+    .arrow { opacity: 1; transform: translateX(0); }
+  }
+}
+
+.inner {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.header {
+  @include flex-between;
+  margin-bottom: 1rem;
+  gap: 12px;
+}
+
+.titleGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-family: $font-heading;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $color-text;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.address {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  background: $color-primary-dim;
+  border: 1px solid $color-primary-border;
+  color: $color-primary;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: $color-text-muted;
+  margin-bottom: 1.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  color: $color-text-muted;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $color-primary;
+    flex-shrink: 0;
+  }
+}
+
+.footer {
+  @include flex-between;
+}
+
+.minLabel {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: $color-primary;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}

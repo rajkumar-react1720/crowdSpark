@@ -1,0 +1,165 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.back {
+  @include back-link;
+}
+
+.topRow {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.titleGroup {}
+
+.heading {
+  font-family: $font-heading;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.03em;
+}
+
+.count {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-top: 4px;
+}
+
+.addBtn {
+  @include btn-primary;
+}
+
+.tableWrap {
+  @include card-base;
+  overflow: hidden;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableScroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableScroll .thead tr {
+  background: $bg-secondary;
+  border-bottom: 1px solid $color-border;
+}
+
+.tableScroll .thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+  white-space: nowrap;
+}
+
+.tableScroll .tbody tr {
+  border-bottom: 1px solid rgba($color-border, 0.5);
+  transition: background 0.15s;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba($color-primary, 0.03); }
+}
+
+.tableScroll .tbody td {
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  color: $color-text;
+  vertical-align: middle;
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  background: $color-primary-dim;
+  border: 1px solid $color-primary-border;
+  color: $color-primary;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.approveBtn {
+  @include btn-outline;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: $color-success;
+  border-color: rgba($color-success, 0.3);
+
+  &:hover {
+    background: $color-success-bg;
+    border-color: rgba($color-success, 0.5);
+    color: $color-success;
+  }
+
+  svg { width: 14px; height: 14px; }
+}
+
+.rejectBtn {
+  @include btn-outline;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: $color-danger;
+  border-color: rgba($color-danger, 0.3);
+
+  &:hover {
+    background: $color-danger-bg;
+    border-color: rgba($color-danger, 0.5);
+    color: $color-danger;
+  }
+
+  svg { width: 14px; height: 14px; }
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  &.rejected {
+    background: $color-danger-bg;
+    color: $color-danger;
+  }
+
+  &.approved {
+    background: $color-success-bg;
+    color: $color-success;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+
+  p {
+    color: $color-text-muted;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.emptyBtn {
+  @include btn-primary;
+}
